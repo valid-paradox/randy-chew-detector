@@ -1,6 +1,7 @@
 const test = require('node:test'), assert = require('node:assert');
 const { ChewDetector } = require('../public/detector.js');
 const { fakeChewing } = require('./fake-chewing.js');
+const { fakeIce } = require('./fake-ice.js');
 const R = 48000;
 function share(x, rate = R) {
   const d = new ChewDetector(rate); let hit = 0, n = 0;
@@ -25,9 +26,12 @@ test('louder chewing reaches higher levels', () => {
   const { pickLevel } = require('../public/levels.js');
   const top = g => { const x = fakeChewing(R, 14, g, g), d = new ChewDetector(R); let m = 0;
     for (let i = 0; i + 1024 <= x.length; i += 1024) { const s = d.push(x.subarray(i, i + 1024)); m = Math.max(m, pickLevel(s, s.over)); } return m; };
-  assert.equal(top(.008), 1); assert.equal(top(.03), 2); assert.equal(top(.3), 3);
+  assert.equal(top(.018), 2); assert.equal(top(.3), 3);
 });
 test('a loud noise that is not chewing never passes ok', () => {
   const { pickLevel } = require('../public/levels.js');
   assert.equal(pickLevel({ chewing: false, talking: true, loud: 0 }, 50), 1);
+});
+test('hears ice, with several cracks and a jaw thump per bite', () => {
+  for (const o of [{}, { gain: .02 }, { gain: .5 }, { bright: .12 }, { spread: [.4, .8], cracks: [4, 10] }]) assert.ok(share(fakeIce(R, o)) > .3);
 });

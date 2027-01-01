@@ -5,7 +5,7 @@ const LEVELS = [
   { name: 'Chomping', gif: 'gifs/chomping.gif', mouth: 70 },
   { name: 'GOING RANDY', gif: 'gifs/going-randy.gif', mouth: 118 }
 ];
-const SOFT = 10, CHOMPING = 15, RANDY = 28;
+const SOFT = 10, CHOMPING = 12, RANDY = 22;
 
 // s: detector state. recent: loudest moment in the last second or so.
 function pickLevel(s, recent) {
