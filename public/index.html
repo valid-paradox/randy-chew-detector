@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chew detector</title>
+<meta name="description" content="Listens for chewing and tells you when it is louder than your limit. Sound stays on your device.">
+<meta name="theme-color" content="#ff9db4">
+<link rel="icon" href="icon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1 id="status" role="status">Is someone chewing too loudly?</h1>
+  <p id="detail">Put this device on the table and press Start. The sound is checked on your device and never recorded or sent anywhere.</p>
+
+  <svg id="mouth" viewBox="0 0 800 430" aria-hidden="true">
+    <defs><clipPath id="inside"><path id="clip"/></clipPath></defs>
+    <path id="lips" class="lip"/><path id="shine" class="shine"/>
+    <g clip-path="url(#inside)">
+      <rect class="throat" width="800" height="430"/>
+      <ellipse id="tongue" class="tongue" cx="400" cy="0" rx="210" ry="90"/>
+      <g id="lower" class="teeth"></g><g id="upper" class="teeth"></g>
+    </g>
+  </svg>
+
+  <div class="go">
+    <button id="start" class="main">Start listening</button>
+    <button id="demo">Play a demo</button>
+  </div>
+
+  <section aria-label="Live loudness">
+    <canvas id="strip" aria-hidden="true"></canvas>
+    <dl>
+      <div><dt>Loudness now</dt><dd id="loud">–</dd></div>
+      <div><dt>Chews a minute</dt><dd id="rate">–</dd></div>
+      <div><dt>Times over the limit</dt><dd id="count">0</dd></div>
+    </dl>
+  </section>
+
+  <section class="set" aria-label="Settings">
+    <label for="limit">Too loud is <output id="limitOut"></output> above the room
+      <input id="limit" type="range" min="10" max="45" step="1" value="24"></label>
+    <label for="sense">Hearing
+      <select id="sense"><option value="13">Nearby chewing only</option><option value="9" selected>Normal</option><option value="6">Faint or distant chewing</option></select></label>
+    <label for="alert">When it is too loud
+      <select id="alert"><option value="chime" selected>Chime</option><option value="voice">Say “Mouth closed, please”</option><option value="none">Change the screen only</option></select></label>
+  </section>
+
+  <section>
+    <div class="head"><h2>Caught</h2><button id="clear" hidden>Clear list</button></div>
+    <ol id="log"></ol>
+    <p id="empty">Nothing yet. Each time the chewing goes over your limit, it is listed here with the time.</p>
+  </section>
+
+  <section class="notes">
+    <h2>What it can and can’t tell</h2>
+    <p>It listens for short crunches or smacks at jaw speed, and ignores talking. It can’t tell whose mouth it is. Footsteps and slow typing can fool it, and a noisy room or music will hide real chewing. Soft foods may be too quiet to hear from across a table.</p>
+  </section>
+</main>
+<script src="detector.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
