@@ -1,35 +1,29 @@
 @font-face{font-family:Bagel;src:url(fonts/bagel.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
-:root{color-scheme:light;--bg:#ff9db4;--ink:#3d0516;--panel:#ffc3d0;--lip:#d3143f;--shine:#f0587a;--hot:#ffd60a}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#3d0a1b;--ink:#ffe3ea;--panel:#571329;--lip:#e0234e;--shine:#ff7893}}
-body.hot{color-scheme:light;--bg:#ffd60a;--ink:#3d0516;--panel:#ffe665}
+:root{color-scheme:light;--bg:#ff9db4;--ink:#3d0516;--panel:#ffc3d0;--lip:#d3143f;--shine:#f0587a}
+body[data-level="2"]{--bg:#ff8a3d;--panel:#ffb27f}
+body[data-level="3"]{--bg:#3a0008;--ink:#fff;--panel:#c9001f}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;transition:background .2s}
-main{max-width:860px;margin:auto;padding:clamp(20px,4vw,44px) max(16px,4vw) 56px}
-h1,h2{font-family:Bagel,"Arial Rounded MT Bold",system-ui,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
-h1{font-size:clamp(34px,7vw,56px);text-align:center;min-height:1.05em}
-h2{font-size:26px}
-#detail{max-width:56ch;margin:12px auto 0;text-align:center;min-height:3em}
-#mouth{display:block;width:100%;max-height:46vh;margin:8px 0 16px}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;transition:background .2s;isolation:isolate}
+main{max-width:760px;height:100%;min-height:480px;margin:auto;padding:clamp(20px,4vh,40px) 16px 20px;display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center}
+h1{font:400 clamp(40px,11vw,84px)/1 Bagel,"Arial Rounded MT Bold",system-ui,sans-serif;margin:0;text-wrap:balance}
+#stage{flex:1;min-height:0;width:100%;display:grid;place-items:center}
+#stage>*{width:100%;height:100%;min-height:0;object-fit:contain;grid-area:1/1}
 .lip{fill:var(--lip)}.shine{fill:none;stroke:var(--shine);stroke-width:12;stroke-linecap:round}
 .throat{fill:#33000f}.tongue{fill:#f2708d}.teeth rect{fill:#fffdf6;stroke:#e6d9cf;stroke-width:3}
-.go{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-button,select{font:600 17px/1.2 Figtree,system-ui,sans-serif;color:var(--ink);background:var(--panel);border:0;border-radius:14px;min-height:48px;padding:10px 20px;cursor:pointer}
-button.main{background:var(--ink);color:var(--bg);padding-inline:30px}
-button:disabled{opacity:.5;cursor:default}
-:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-section{margin-top:36px}
-#strip{display:block;width:100%;height:120px;background:var(--panel);border-radius:16px}
-dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:16px 0 0}
-dt{font-size:15px}dd{margin:0;font:400 clamp(24px,5vw,36px)/1.2 Bagel,system-ui,sans-serif}
-.set{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.set label{font-weight:600}.set label:first-child{grid-column:1/-1}
-.set select{display:block;width:100%;margin-top:6px}
-input[type=range]{display:block;width:100%;height:44px;accent-color:var(--ink)}
-.head{display:flex;justify-content:space-between;align-items:center;min-height:48px}
-ol{list-style:none;margin:0;padding:0}
-li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:2px solid var(--panel);font-variant-numeric:tabular-nums}
-.notes p,#empty{max-width:65ch;margin:8px 0 0}
-@media(max-width:520px){.set{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){body{transition:none}}
+#power{display:flex;align-items:center;gap:16px;font:700 20px/1.2 Figtree,system-ui,sans-serif;color:var(--bg);background:var(--ink);border:0;border-radius:999px;padding:12px 14px 12px 28px;min-height:64px;cursor:pointer}
+#power i{width:64px;height:38px;border-radius:99px;background:var(--panel);opacity:.55;position:relative}
+#power i::after{content:"";position:absolute;inset:4px auto 4px 4px;width:30px;border-radius:50%;background:var(--ink);transition:transform .15s}
+#power[aria-checked=true] i{opacity:1}#power[aria-checked=true] i::after{transform:translateX(26px)}
+#power:disabled{opacity:.6;cursor:default}
+:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+#note{margin:0;min-height:1.5em}
+/* Red warning light. Kept near one flash a second: fast red flashing can trigger seizures. */
+#beams,#lamp{display:none}
+[data-level="3"] #beams{display:block;position:fixed;inset:0;overflow:hidden;background:#8f0014;z-index:-1}
+[data-level="3"] #beams::before{content:"";position:absolute;left:50%;top:60px;width:300vmax;height:300vmax;margin:-150vmax;background:conic-gradient(#ff1030 0 40deg,transparent 75deg 180deg,#ff1030 180deg 220deg,transparent 255deg);animation:spin 2s linear infinite}
+[data-level="3"] #lamp{display:block;flex:none;width:96px;height:64px;border-radius:48px 48px 6px 6px;background:radial-gradient(circle at 50% 60%,#fff 0 12%,#ff5a6e 32%,#f00022 75%);border-bottom:14px solid #1c0004;box-shadow:0 0 60px 20px #ff1030}
+@keyframes spin{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}

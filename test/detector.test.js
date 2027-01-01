@@ -1,5 +1,6 @@
 const test = require('node:test'), assert = require('node:assert');
-const { ChewDetector, fakeChewing } = require('../public/detector.js');
+const { ChewDetector } = require('../public/detector.js');
+const { fakeChewing } = require('./fake-chewing.js');
 const R = 48000;
 function share(x, rate = R) {
   const d = new ChewDetector(rate); let hit = 0, n = 0;
@@ -18,4 +19,15 @@ test('ignores a voice', () => {
   const x = room(15);
   for (let i = R; i < x.length; i++) { const t = i / R; if (t % .7 < .3) for (let h = 1; h < 25; h++) x[i] += .03 / h * Math.sin(2 * Math.PI * 140 * h * t); }
   assert.equal(share(x), 0);
+});
+
+test('louder chewing reaches higher levels', () => {
+  const { pickLevel } = require('../public/levels.js');
+  const top = g => { const x = fakeChewing(R, 14, g, g), d = new ChewDetector(R); let m = 0;
+    for (let i = 0; i + 1024 <= x.length; i += 1024) { const s = d.push(x.subarray(i, i + 1024)); m = Math.max(m, pickLevel(s, s.over)); } return m; };
+  assert.equal(top(.008), 1); assert.equal(top(.03), 2); assert.equal(top(.3), 3);
+});
+test('a loud noise that is not chewing never passes ok', () => {
+  const { pickLevel } = require('../public/levels.js');
+  assert.equal(pickLevel({ chewing: false, talking: true, loud: 0 }, 50), 1);
 });
